@@ -1,8 +1,8 @@
-require('dotenv').config();
-import container from "./dependencyInjection";
-import { Scraper } from "./interfaces"
+require("dotenv").config();
+import container from "./DependencyInjection";
+import { Scraper } from "./Interfaces";
 import { WebScraper } from "./WebScraper";
 
-let scraper = container.get<Scraper.IWebScraper>(WebScraper)
+let scraper = container.get<Scraper.IWebScraper>(WebScraper);
 
 scraper.Run();
