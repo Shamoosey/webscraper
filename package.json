@@ -4,7 +4,7 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "serve": "npm run build && node dist/index.js",
+    "start": "npm run build && node dist/index.js",
     "build": "tsc"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
     "fs-extra": "^11.3.0",
     "inversify": "^6.2.1",
     "node-html-parser": "^5.2.0",
+    "path": "^0.12.7",
     "puppeteer": "^24.2.1",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
