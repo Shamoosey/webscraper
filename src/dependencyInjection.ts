@@ -1,8 +1,8 @@
 import "reflect-metadata";
 import { Container } from "inversify";
-import { WebScraper } from "./WebScraper"
+import { WebScraper } from "./WebScraper";
 import { BrowserHelper } from "./BrowserHelper";
-import { Scraper } from "./interfaces"
+import { Scraper } from "./Interfaces";
 import { Logger } from "winston";
 import { LogFactory } from "./LogFactory";
 import { ConfigService } from "./ConfigService";

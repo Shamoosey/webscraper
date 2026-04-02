@@ -1,20 +1,18 @@
 import fse from "fs-extra";
 import path from "path";
 import { inject, injectable } from "inversify";
-import { Scraper } from "./interfaces";
+import { Scraper } from "./Interfaces";
 import { Logger } from "winston";
 
 @injectable()
-export class ConfigService implements Scraper.IConfigService{
+export class ConfigService implements Scraper.IConfigService {
   private _logger: Logger;
 
   private settings: Scraper.AppSettings;
   private configs: Scraper.Configuration.ScrapeConfiguration[] = [];
-  private configsLoaded = false
+  private configsLoaded = false;
 
-  constructor(
-    @inject(Logger) logger: Logger
-  ) {
+  constructor(@inject(Logger) logger: Logger) {
     this._logger = logger;
 
     const filePath = path.resolve(__dirname, "../appSettings.json");
@@ -27,32 +25,31 @@ export class ConfigService implements Scraper.IConfigService{
   }
 
   public async GetScrapeConfigurations(): Promise<Scraper.Configuration.ScrapeConfiguration[]> {
-    if(!this.configsLoaded){
-      if(this.stringValid(this.settings.configPath)){
-        const validPath = await fse.pathExists(this.settings.configPath);
-        try {
-          if(validPath){
-            const data = await fse.readJson(this.settings.configPath) as Scraper.Configuration.JsonScrapeConfiguration;
-            if(data != undefined) {
+    if (!this.configsLoaded) {
+      if (this.stringValid(this.settings.configPath)) {
+        const files = await fse.readdir(this.settings.configPath);
+        const configs = files.filter((f) => path.extname(f) === ".json");
+        for (let config of configs) {
+          try {
+            const configPath = path.join(this.settings.configPath, config);
+            const data = (await fse.readJson(configPath)) as Scraper.Configuration.JsonScrapeConfiguration;
+            if (data != undefined) {
               this.configsLoaded = true;
-              this.configs = data?.configurations ?? [];
+              this.configs = data?.Configurations ?? [];
             } else {
-              this._logger.warn("configPath JSON data is undefined", this.settings.configPath)
+              this._logger.warn("configPath JSON data is undefined", this.settings.configPath);
             }
-          } else {
-            this._logger.info("appSetting configPath value is not valid", this.settings.configPath)
+          } catch (e) {
+            this._logger.error("Error while loading configurations", e);
           }
         }
-        catch (e){
-          this._logger.error("Error while loading configurations", e)
-        }
       } else {
-        this._logger.info("appSetting configPath value is not valid", this.settings.configPath)
+        this._logger.info("appSetting configPath value is not valid", this.settings.configPath);
       }
     }
 
-    return this.configs; 
+    return this.configs;
   }
 
-  private stringValid = (str: string) => (str != null && str != undefined && str != "");
+  private stringValid = (str: string) => str != null && str != undefined && str != "";
 }

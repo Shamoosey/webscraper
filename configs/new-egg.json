@@ -1,0 +1,33 @@
+{
+  "Configurations": [
+    {
+      "Name": "New Egg",
+      "PreScrapeConfiguration": null,
+      "DataScrapeConfiguration": {
+        "ScrapeName": "Desktop RAM",
+        "Url": "https://www.newegg.ca/Desktop-Memory/SubCategory/ID-147",
+        "ItemBaseSelector": ".list-wrap .item-cells-wrap",
+        "ItemBaseSubSelector": ".item-cell",
+        "NextPageSelector": "",
+        "ItemSubSelectors": [
+          {
+            "Name": "Item Name",
+            "Selector": ".item-title",
+            "InnerText": true,
+            "IsKey": true
+          },
+          {
+            "Name": "Current Price",
+            "Selector": ".item-action .price-current",
+            "InnerText": true
+          },
+          {
+            "Name": "Previous Price",
+            "Selector": ".item-action .price-was",
+            "InnerText": true
+          }
+        ]
+      }
+    }
+  ]
+}
